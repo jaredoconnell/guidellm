@@ -685,20 +685,20 @@
 </span><span id=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__span-0-36><a id=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__codelineno-0-36 name=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__codelineno-0-36></a>        <span class=k>return</span> <span class=bp>cls</span>
 </span><span id=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__span-0-37><a id=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__codelineno-0-37 name=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__codelineno-0-37></a>
 </span><span id=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__span-0-38><a id=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__codelineno-0-38 name=guidellm.benchmark.schemas.BenchmarkOutputArgs.__pydantic_schema_base_type__--source--__codelineno-0-38></a>    <span class=k>return</span> <span class=n>BenchmarkOutputArgs</span>
-</span></code></pre></div></td></tr></table></div> </details> </div> </div> </div> </div> </div> <div class="doc doc-object doc-class"> <h2 id=guidellm.benchmark.schemas.BenchmarkScenario class="doc doc-heading"> <code>BenchmarkScenario</code> </h2> <div class="doc doc-contents "> <p class="doc doc-class-bases"> Bases: <code><a class="autorefs autorefs-internal" title="ReloadableBaseModel (guidellm.schemas.ReloadableBaseModel)" href=../../schemas/#guidellm.schemas.ReloadableBaseModel>ReloadableBaseModel</a></code>, <code><span title=pydantic_settings.BaseSettings>BaseSettings</span></code></p> <p>Configuration arguments for generative text benchmark execution.</p> <p>Defines all parameters for benchmark setup including target endpoint, data sources, backend configuration, processing pipeline, output formatting, and execution constraints. Supports loading from scenario files and merging with runtime overrides for flexible benchmark construction from multiple sources.</p> <p>Example::</p> <div class="language-text highlight"><pre><span></span><code># Load from built-in scenario with overrides
-args = BenchmarkScenario.create(
-    scenario="chat",
-    spec={"backend": {"kind": "openai_http", "target": "http://localhost:8000/v1"}},
-)
-
-# Create from keyword arguments only
-args = BenchmarkScenario(
-    spec=BenchmarkArgs(
-        backend={"kind": "openai_http", "target": "http://localhost:8000/v1"},
-        data=[{"kind": "synthetic_text"}],
-    ),
-)
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/benchmark/schemas/entrypoints.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.benchmark.schemas.BenchmarkScenario--source--__codelineno-0-255>255</a></span>
+</span></code></pre></div></td></tr></table></div> </details> </div> </div> </div> </div> </div> <div class="doc doc-object doc-class"> <h2 id=guidellm.benchmark.schemas.BenchmarkScenario class="doc doc-heading"> <code>BenchmarkScenario</code> </h2> <div class="doc doc-contents "> <p class="doc doc-class-bases"> Bases: <code><a class="autorefs autorefs-internal" title="ReloadableBaseModel (guidellm.schemas.ReloadableBaseModel)" href=../../schemas/#guidellm.schemas.ReloadableBaseModel>ReloadableBaseModel</a></code>, <code><span title=pydantic_settings.BaseSettings>BaseSettings</span></code></p> <p>Configuration arguments for generative text benchmark execution.</p> <p>Defines all parameters for benchmark setup including target endpoint, data sources, backend configuration, processing pipeline, output formatting, and execution constraints. Supports loading from scenario files and merging with runtime overrides for flexible benchmark construction from multiple sources.</p> <p>Example::</p> <div class="language-text highlight"><pre><span></span><code><span id=__span-0-1><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a># Load from built-in scenario with overrides
+</span><span id=__span-0-2><a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a>args = BenchmarkScenario.create(
+</span><span id=__span-0-3><a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a>    scenario="chat",
+</span><span id=__span-0-4><a id=__codelineno-0-4 name=__codelineno-0-4 href=#__codelineno-0-4></a>    spec={"backend": {"kind": "openai_http", "target": "http://localhost:8000/v1"}},
+</span><span id=__span-0-5><a id=__codelineno-0-5 name=__codelineno-0-5 href=#__codelineno-0-5></a>)
+</span><span id=__span-0-6><a id=__codelineno-0-6 name=__codelineno-0-6 href=#__codelineno-0-6></a>
+</span><span id=__span-0-7><a id=__codelineno-0-7 name=__codelineno-0-7 href=#__codelineno-0-7></a># Create from keyword arguments only
+</span><span id=__span-0-8><a id=__codelineno-0-8 name=__codelineno-0-8 href=#__codelineno-0-8></a>args = BenchmarkScenario(
+</span><span id=__span-0-9><a id=__codelineno-0-9 name=__codelineno-0-9 href=#__codelineno-0-9></a>    spec=BenchmarkArgs(
+</span><span id=__span-0-10><a id=__codelineno-0-10 name=__codelineno-0-10 href=#__codelineno-0-10></a>        backend={"kind": "openai_http", "target": "http://localhost:8000/v1"},
+</span><span id=__span-0-11><a id=__codelineno-0-11 name=__codelineno-0-11 href=#__codelineno-0-11></a>        data=[{"kind": "synthetic_text"}],
+</span><span id=__span-0-12><a id=__codelineno-0-12 name=__codelineno-0-12 href=#__codelineno-0-12></a>    ),
+</span><span id=__span-0-13><a id=__codelineno-0-13 name=__codelineno-0-13 href=#__codelineno-0-13></a>)
+</span></code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/benchmark/schemas/entrypoints.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.benchmark.schemas.BenchmarkScenario--source--__codelineno-0-255>255</a></span>
 <span class=normal><a href=#guidellm.benchmark.schemas.BenchmarkScenario--source--__codelineno-0-256>256</a></span>
 <span class=normal><a href=#guidellm.benchmark.schemas.BenchmarkScenario--source--__codelineno-0-257>257</a></span>
 <span class=normal><a href=#guidellm.benchmark.schemas.BenchmarkScenario--source--__codelineno-0-258>258</a></span>

@@ -6,16 +6,16 @@
 
   
       module-attribute
-   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code>, <code><span title=abc.ABC>ABC</span></code></p> <p>Abstract base for inter-process messaging in distributed scheduler coordination.</p> <p>Provides unified interface for asynchronous message passing between scheduler components using configurable transport mechanisms, encoding schemes, and flow control policies. Manages buffering, serialization, error handling, and coordinated shutdown across worker processes for distributed operations.</p> <p>Example: :: from guidellm.utils.messaging import InterProcessMessagingQueue</p> <div class="language-text highlight"><pre><span></span><code>messaging = InterProcessMessagingQueue(
-    serialization="pickle",
-    max_pending_size=100
-)
-
-await messaging.start()
-await messaging.put(request_data)
-response = await messaging.get(timeout=5.0)
-await messaging.stop()
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessaging--source--__codelineno-0-71> 71</a></span>
+   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code>, <code><span title=abc.ABC>ABC</span></code></p> <p>Abstract base for inter-process messaging in distributed scheduler coordination.</p> <p>Provides unified interface for asynchronous message passing between scheduler components using configurable transport mechanisms, encoding schemes, and flow control policies. Manages buffering, serialization, error handling, and coordinated shutdown across worker processes for distributed operations.</p> <p>Example: :: from guidellm.utils.messaging import InterProcessMessagingQueue</p> <div class="language-text highlight"><pre><span></span><code><span id=__span-0-1><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a>messaging = InterProcessMessagingQueue(
+</span><span id=__span-0-2><a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a>    serialization="pickle",
+</span><span id=__span-0-3><a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a>    max_pending_size=100
+</span><span id=__span-0-4><a id=__codelineno-0-4 name=__codelineno-0-4 href=#__codelineno-0-4></a>)
+</span><span id=__span-0-5><a id=__codelineno-0-5 name=__codelineno-0-5 href=#__codelineno-0-5></a>
+</span><span id=__span-0-6><a id=__codelineno-0-6 name=__codelineno-0-6 href=#__codelineno-0-6></a>await messaging.start()
+</span><span id=__span-0-7><a id=__codelineno-0-7 name=__codelineno-0-7 href=#__codelineno-0-7></a>await messaging.put(request_data)
+</span><span id=__span-0-8><a id=__codelineno-0-8 name=__codelineno-0-8 href=#__codelineno-0-8></a>response = await messaging.get(timeout=5.0)
+</span><span id=__span-0-9><a id=__codelineno-0-9 name=__codelineno-0-9 href=#__codelineno-0-9></a>await messaging.stop()
+</span></code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessaging--source--__codelineno-0-71> 71</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessaging--source--__codelineno-0-72> 72</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessaging--source--__codelineno-0-73> 73</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessaging--source--__codelineno-0-74> 74</a></span>
@@ -1398,12 +1398,12 @@ await messaging.stop()
 
   
       module-attribute
-   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code></p> <p>Manager-based queue messaging for inter-process scheduler coordination.</p> <p>Extends queue-based messaging with multiprocessing.Manager support for shared state coordination across worker processes. Provides managed queues for reliable message passing in distributed scheduler environments with enhanced process synchronization and resource management capabilities.</p> <p>Example: :: import multiprocessing from guidellm.utils.messaging import InterProcessMessagingManagerQueue</p> <div class="language-text highlight"><pre><span></span><code>manager = multiprocessing.Manager()
-messaging = InterProcessMessagingManagerQueue(
-    manager=manager,
-    serialization="pickle"
-)
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingManagerQueue--source--__codelineno-0-729>729</a></span>
+   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code></p> <p>Manager-based queue messaging for inter-process scheduler coordination.</p> <p>Extends queue-based messaging with multiprocessing.Manager support for shared state coordination across worker processes. Provides managed queues for reliable message passing in distributed scheduler environments with enhanced process synchronization and resource management capabilities.</p> <p>Example: :: import multiprocessing from guidellm.utils.messaging import InterProcessMessagingManagerQueue</p> <div class="language-text highlight"><pre><span></span><code><span id=__span-0-1><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a>manager = multiprocessing.Manager()
+</span><span id=__span-0-2><a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a>messaging = InterProcessMessagingManagerQueue(
+</span><span id=__span-0-3><a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a>    manager=manager,
+</span><span id=__span-0-4><a id=__codelineno-0-4 name=__codelineno-0-4 href=#__codelineno-0-4></a>    serialization="pickle"
+</span><span id=__span-0-5><a id=__codelineno-0-5 name=__codelineno-0-5 href=#__codelineno-0-5></a>)
+</span></code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingManagerQueue--source--__codelineno-0-729>729</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingManagerQueue--source--__codelineno-0-730>730</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingManagerQueue--source--__codelineno-0-731>731</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingManagerQueue--source--__codelineno-0-732>732</a></span>
@@ -1773,15 +1773,15 @@ messaging = InterProcessMessagingManagerQueue(
 
   
       module-attribute
-   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code></p> <p>Pipe-based inter-process messaging for distributed scheduler coordination.</p> <p>Provides message passing using multiprocessing.Pipe objects for direct communication between scheduler workers and main process. Offers lower latency than queue-based messaging with duplex communication channels for high-performance distributed operations.</p> <p>Example: :: from guidellm.utils.messaging import InterProcessMessagingPipe</p> <div class="language-text highlight"><pre><span></span><code>messaging = InterProcessMessagingPipe(
-    num_workers=4,
-    serialization="pickle",
-    poll_interval=0.05
-)
-
-# Create worker copy for specific worker process
-worker_messaging = messaging.create_worker_copy(worker_index=0)
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingPipe--source--__codelineno-0-833> 833</a></span>
+   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code></p> <p>Pipe-based inter-process messaging for distributed scheduler coordination.</p> <p>Provides message passing using multiprocessing.Pipe objects for direct communication between scheduler workers and main process. Offers lower latency than queue-based messaging with duplex communication channels for high-performance distributed operations.</p> <p>Example: :: from guidellm.utils.messaging import InterProcessMessagingPipe</p> <div class="language-text highlight"><pre><span></span><code><span id=__span-0-1><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a>messaging = InterProcessMessagingPipe(
+</span><span id=__span-0-2><a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a>    num_workers=4,
+</span><span id=__span-0-3><a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a>    serialization="pickle",
+</span><span id=__span-0-4><a id=__codelineno-0-4 name=__codelineno-0-4 href=#__codelineno-0-4></a>    poll_interval=0.05
+</span><span id=__span-0-5><a id=__codelineno-0-5 name=__codelineno-0-5 href=#__codelineno-0-5></a>)
+</span><span id=__span-0-6><a id=__codelineno-0-6 name=__codelineno-0-6 href=#__codelineno-0-6></a>
+</span><span id=__span-0-7><a id=__codelineno-0-7 name=__codelineno-0-7 href=#__codelineno-0-7></a># Create worker copy for specific worker process
+</span><span id=__span-0-8><a id=__codelineno-0-8 name=__codelineno-0-8 href=#__codelineno-0-8></a>worker_messaging = messaging.create_worker_copy(worker_index=0)
+</span></code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingPipe--source--__codelineno-0-833> 833</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingPipe--source--__codelineno-0-834> 834</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingPipe--source--__codelineno-0-835> 835</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingPipe--source--__codelineno-0-836> 836</a></span>
@@ -2647,14 +2647,14 @@ worker_messaging = messaging.create_worker_copy(worker_index=0)
 
   
       module-attribute
-   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code></p> <p>Queue-based inter-process messaging for distributed scheduler coordination.</p> <p>Provides message passing using multiprocessing.Queue objects for communication between scheduler workers and main process. Handles message encoding, buffering, flow control, and coordinated shutdown with configurable queue behavior and error handling policies for distributed operations.</p> <p>Example: :: from guidellm.utils.messaging import InterProcessMessagingQueue</p> <div class="language-text highlight"><pre><span></span><code>messaging = InterProcessMessagingQueue(
-    serialization="pickle",
-    max_pending_size=100
-)
-
-# Create worker copy for distributed processing
-worker_messaging = messaging.create_worker_copy(worker_index=0)
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingQueue--source--__codelineno-0-451>451</a></span>
+   (guidellm.utils.messaging.ReceiveMessageT)" href=#guidellm.utils.messaging.ReceiveMessageT>ReceiveMessageT</a>]</code></p> <p>Queue-based inter-process messaging for distributed scheduler coordination.</p> <p>Provides message passing using multiprocessing.Queue objects for communication between scheduler workers and main process. Handles message encoding, buffering, flow control, and coordinated shutdown with configurable queue behavior and error handling policies for distributed operations.</p> <p>Example: :: from guidellm.utils.messaging import InterProcessMessagingQueue</p> <div class="language-text highlight"><pre><span></span><code><span id=__span-0-1><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a>messaging = InterProcessMessagingQueue(
+</span><span id=__span-0-2><a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a>    serialization="pickle",
+</span><span id=__span-0-3><a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a>    max_pending_size=100
+</span><span id=__span-0-4><a id=__codelineno-0-4 name=__codelineno-0-4 href=#__codelineno-0-4></a>)
+</span><span id=__span-0-5><a id=__codelineno-0-5 name=__codelineno-0-5 href=#__codelineno-0-5></a>
+</span><span id=__span-0-6><a id=__codelineno-0-6 name=__codelineno-0-6 href=#__codelineno-0-6></a># Create worker copy for distributed processing
+</span><span id=__span-0-7><a id=__codelineno-0-7 name=__codelineno-0-7 href=#__codelineno-0-7></a>worker_messaging = messaging.create_worker_copy(worker_index=0)
+</span></code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/utils/messaging.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingQueue--source--__codelineno-0-451>451</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingQueue--source--__codelineno-0-452>452</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingQueue--source--__codelineno-0-453>453</a></span>
 <span class=normal><a href=#guidellm.utils.messaging.InterProcessMessagingQueue--source--__codelineno-0-454>454</a></span>

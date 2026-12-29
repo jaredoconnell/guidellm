@@ -1078,23 +1078,23 @@
 
   
       module-attribute
-   (guidellm.scheduler.schemas.ResponseT)" href=../schemas/#guidellm.scheduler.schemas.ResponseT>ResponseT</a>]</code></p> <p>Orchestrates multiple worker processes for distributed request processing.</p> <p>Manages process lifecycle, request distribution, response collection, and state synchronization across workers. Handles dynamic scaling, load balancing, and constraint evaluation with graceful shutdown coordination for high-throughput request processing workloads.</p> <p>Example: :: from guidellm.scheduler.worker_group import WorkerProcessGroup</p> <div class="language-text highlight"><pre><span></span><code>group = WorkerProcessGroup(
-    requests=request_iterable,
-    backend=backend_instance,
-    strategy=scheduling_strategy,
-    constraints={"max_time": time_constraint}
-)
-
-await group.create_processes()
-await group.start(time.time())
-
-async for response, request, info, state in group.request_updates():
-    if response is not None:
-        # Process completed request
-        handle_response(response)
-
-await group.shutdown()
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/scheduler/worker_group.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.scheduler.worker_group.WorkerProcessGroup--source--__codelineno-0-73> 73</a></span>
+   (guidellm.scheduler.schemas.ResponseT)" href=../schemas/#guidellm.scheduler.schemas.ResponseT>ResponseT</a>]</code></p> <p>Orchestrates multiple worker processes for distributed request processing.</p> <p>Manages process lifecycle, request distribution, response collection, and state synchronization across workers. Handles dynamic scaling, load balancing, and constraint evaluation with graceful shutdown coordination for high-throughput request processing workloads.</p> <p>Example: :: from guidellm.scheduler.worker_group import WorkerProcessGroup</p> <div class="language-text highlight"><pre><span></span><code><span id=__span-0-1><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a>group = WorkerProcessGroup(
+</span><span id=__span-0-2><a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a>    requests=request_iterable,
+</span><span id=__span-0-3><a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a>    backend=backend_instance,
+</span><span id=__span-0-4><a id=__codelineno-0-4 name=__codelineno-0-4 href=#__codelineno-0-4></a>    strategy=scheduling_strategy,
+</span><span id=__span-0-5><a id=__codelineno-0-5 name=__codelineno-0-5 href=#__codelineno-0-5></a>    constraints={"max_time": time_constraint}
+</span><span id=__span-0-6><a id=__codelineno-0-6 name=__codelineno-0-6 href=#__codelineno-0-6></a>)
+</span><span id=__span-0-7><a id=__codelineno-0-7 name=__codelineno-0-7 href=#__codelineno-0-7></a>
+</span><span id=__span-0-8><a id=__codelineno-0-8 name=__codelineno-0-8 href=#__codelineno-0-8></a>await group.create_processes()
+</span><span id=__span-0-9><a id=__codelineno-0-9 name=__codelineno-0-9 href=#__codelineno-0-9></a>await group.start(time.time())
+</span><span id=__span-0-10><a id=__codelineno-0-10 name=__codelineno-0-10 href=#__codelineno-0-10></a>
+</span><span id=__span-0-11><a id=__codelineno-0-11 name=__codelineno-0-11 href=#__codelineno-0-11></a>async for response, request, info, state in group.request_updates():
+</span><span id=__span-0-12><a id=__codelineno-0-12 name=__codelineno-0-12 href=#__codelineno-0-12></a>    if response is not None:
+</span><span id=__span-0-13><a id=__codelineno-0-13 name=__codelineno-0-13 href=#__codelineno-0-13></a>        # Process completed request
+</span><span id=__span-0-14><a id=__codelineno-0-14 name=__codelineno-0-14 href=#__codelineno-0-14></a>        handle_response(response)
+</span><span id=__span-0-15><a id=__codelineno-0-15 name=__codelineno-0-15 href=#__codelineno-0-15></a>
+</span><span id=__span-0-16><a id=__codelineno-0-16 name=__codelineno-0-16 href=#__codelineno-0-16></a>await group.shutdown()
+</span></code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>src/guidellm/scheduler/worker_group.py</code></summary> <div class="language-python highlight"><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#guidellm.scheduler.worker_group.WorkerProcessGroup--source--__codelineno-0-73> 73</a></span>
 <span class=normal><a href=#guidellm.scheduler.worker_group.WorkerProcessGroup--source--__codelineno-0-74> 74</a></span>
 <span class=normal><a href=#guidellm.scheduler.worker_group.WorkerProcessGroup--source--__codelineno-0-75> 75</a></span>
 <span class=normal><a href=#guidellm.scheduler.worker_group.WorkerProcessGroup--source--__codelineno-0-76> 76</a></span>
